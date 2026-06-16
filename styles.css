@@ -1,0 +1,248 @@
+:root {
+  color-scheme: light dark;
+  --primary: #d8e2ff;
+  --secondary: #c0c1ff;
+  --tertiary: #ffdcc6;
+  --neutral: #dae2fd;
+  --text-main: #162033;
+  --text-muted: #32415f;
+  --surface-soft: #e9eeff;
+  --surface-alt: #dfe7ff;
+  --border-main: #8aa2e8;
+}
+
+.dark {
+  --primary: #3b82f6;
+  --secondary: #6366f1;
+  --tertiary: #d16900;
+  --neutral: #0f172a;
+  --text-main: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --surface-soft: #13203a;
+  --surface-alt: #172742;
+  --border-main: #4e63a3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  background: var(--neutral);
+  color: var(--text-main);
+}
+
+aside {
+  background: var(--primary) !important;
+}
+
+header {
+  background: var(--secondary) !important;
+}
+
+#main-content {
+  background: var(--neutral) !important;
+  border-color: var(--border-main) !important;
+}
+
+#modal-overlay > div {
+  background: var(--neutral) !important;
+  border-color: var(--border-main) !important;
+}
+
+#theme-toggle {
+  background: var(--surface-soft) !important;
+  border-color: var(--border-main) !important;
+  color: var(--text-main) !important;
+}
+
+#theme-toggle:hover {
+  background: var(--surface-alt) !important;
+}
+
+.nav-link {
+  display: block;
+  width: 100%;
+  border: 1px dashed transparent;
+  border-radius: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.dark .nav-link {
+  color: #0f172a;
+}
+
+.sidebar-subtitle {
+  color: #0f172a;
+}
+
+.nav-link:hover {
+  border-color: var(--border-main);
+  background-color: var(--surface-soft);
+  color: #0f172a;
+  transform: translateX(4px);
+}
+
+.dark .nav-link:hover {
+  border-color: var(--border-main);
+  background-color: var(--surface-soft);
+  color: #f8fafc;
+}
+
+.nav-link.is-active {
+  border-color: var(--secondary);
+  background: linear-gradient(120deg, var(--primary), var(--secondary));
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.dark .nav-link.is-active {
+  border-color: var(--secondary);
+  color: #f8fafc;
+}
+
+.panel-title {
+  margin: 0 0 0.9rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.metric-card {
+  border: 1px dashed var(--border-main);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 0.12);
+  color: var(--text-main);
+}
+
+.metric-card:nth-child(1) {
+  background: var(--primary) !important;
+}
+
+.metric-card:nth-child(2) {
+  background: var(--tertiary) !important;
+}
+
+.metric-card:nth-child(3) {
+  background: var(--secondary) !important;
+}
+
+.metric-card:nth-child(4) {
+  background: var(--surface-soft) !important;
+}
+
+.table-shell {
+  overflow-x: auto;
+  border: 1px dashed var(--border-main);
+  border-radius: 1rem;
+  background: var(--surface-soft);
+}
+
+.table-shell table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table-shell th,
+.table-shell td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+}
+
+.table-shell th {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.table-shell thead {
+  background: var(--secondary) !important;
+}
+
+.table-shell tbody tr:nth-child(odd) {
+  background: var(--surface-soft) !important;
+}
+
+.table-shell tbody tr:nth-child(even) {
+  background: var(--surface-alt) !important;
+}
+
+#main-content section > div.rounded-2xl,
+#main-content section article.rounded-2xl {
+  background: var(--surface-soft) !important;
+  border-color: var(--border-main) !important;
+}
+
+#main-content section p,
+#main-content section li,
+#main-content section td,
+#main-content section th,
+#main-content section h3,
+#main-content section h4 {
+  color: var(--text-main) !important;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 20;
+  min-width: 12rem;
+  border: 1px solid var(--border-main);
+  border-radius: 0.8rem;
+  background: var(--surface-soft);
+  box-shadow: 0 10px 25px rgb(15 23 42 / 0.12);
+  padding: 0.3rem;
+}
+
+.dark .dropdown-menu {
+  background: var(--surface-soft);
+  border-color: var(--border-main);
+}
+
+.dropdown-menu[hidden] {
+  display: none;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0.6rem;
+  background: transparent;
+  padding: 0.52rem 0.62rem;
+  text-align: left;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: var(--surface-alt);
+}
+
+.dark .dropdown-item {
+  color: var(--text-main);
+}
+
+.dark .dropdown-item:hover {
+  background: var(--surface-alt);
+}
+
+@media (max-width: 1023px) {
+  .nav-link:hover {
+    transform: none;
+  }
+}

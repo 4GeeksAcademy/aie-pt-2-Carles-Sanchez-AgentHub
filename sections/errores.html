@@ -1,0 +1,61 @@
+<section class="space-y-6">
+  <h3 class="panel-title">Log de Errores</h3>
+
+  <div class="table-shell">
+    <table>
+      <thead class="bg-light-secondary/70 dark:bg-slate-800">
+        <tr>
+          <th>Timestamp</th>
+          <th>Agente</th>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
+          <td>2026-06-15 08:12:32</td>
+          <td>Nova Support Guard</td>
+          <td><span class="rounded-full bg-red-200 px-2 py-1 text-xs font-semibold text-red-800">Timeout</span></td>
+          <td>Se excedio el tiempo al consultar base documental.</td>
+          <td><div class="dropdown"><button data-dropdown-target="e1" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="e1" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Trace Error #E1" data-modal-content="<p>Traceback: TimeoutError at resolver.fetchDocuments()</p><p>Request ID: AG-0098</p>">Ver detalle</button><button class="dropdown-item" data-mark-resolved="true">Marcar como resuelto</button></div></div></td>
+        </tr>
+        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
+          <td>2026-06-15 09:03:51</td>
+          <td>Atlas Sales Copilot</td>
+          <td><span class="rounded-full bg-amber-200 px-2 py-1 text-xs font-semibold text-amber-800">Validacion</span></td>
+          <td>Email generado con dominio no permitido.</td>
+          <td><div class="dropdown"><button data-dropdown-target="e2" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="e2" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Trace Error #E2" data-modal-content="<p>ValidationError: outbound domain policy check failed.</p>">Ver detalle</button><button class="dropdown-item" data-mark-resolved="true">Marcar como resuelto</button></div></div></td>
+        </tr>
+        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
+          <td>2026-06-15 11:20:43</td>
+          <td>Helix Finance Advisor</td>
+          <td><span class="rounded-full bg-blue-200 px-2 py-1 text-xs font-semibold text-blue-800">API</span></td>
+          <td>Error 429 al consumir servicio de forecasting.</td>
+          <td><div class="dropdown"><button data-dropdown-target="e3" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="e3" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Trace Error #E3" data-modal-content="<p>HTTP 429 from external forecast provider.</p>">Ver detalle</button><button class="dropdown-item" data-mark-resolved="true">Marcar como resuelto</button></div></div></td>
+        </tr>
+        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
+          <td>2026-06-15 13:07:16</td>
+          <td>Pulse Calendar Ops</td>
+          <td><span class="rounded-full bg-purple-200 px-2 py-1 text-xs font-semibold text-purple-800">Permisos</span></td>
+          <td>Token vencido para sincronizacion con calendario.</td>
+          <td><div class="dropdown"><button data-dropdown-target="e4" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="e4" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Trace Error #E4" data-modal-content="<p>OAuth token expired while syncing event updates.</p>">Ver detalle</button><button class="dropdown-item" data-mark-resolved="true">Marcar como resuelto</button></div></div></td>
+        </tr>
+        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
+          <td>2026-06-15 15:34:02</td>
+          <td>Nova Support Guard</td>
+          <td><span class="rounded-full bg-red-200 px-2 py-1 text-xs font-semibold text-red-800">Runtime</span></td>
+          <td>Referencia nula en pipeline de enrutamiento.</td>
+          <td><div class="dropdown"><button data-dropdown-target="e5" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="e5" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Trace Error #E5" data-modal-content="<p>TypeError: Cannot read properties of undefined (reading routeId)</p>">Ver detalle</button><button class="dropdown-item" data-mark-resolved="true">Marcar como resuelto</button></div></div></td>
+        </tr>
+        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
+          <td>2026-06-15 18:22:17</td>
+          <td>Atlas Sales Copilot</td>
+          <td><span class="rounded-full bg-amber-200 px-2 py-1 text-xs font-semibold text-amber-800">Datos</span></td>
+          <td>Dataset de leads incompleto para segmento retail.</td>
+          <td><div class="dropdown"><button data-dropdown-target="e6" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="e6" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Trace Error #E6" data-modal-content="<p>DataIntegrityWarning: required lead fields missing in 43 records.</p>">Ver detalle</button><button class="dropdown-item" data-mark-resolved="true">Marcar como resuelto</button></div></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+<section class="space-y-6">
+  <h3 class="panel-title">Gestion de Agentes</h3>
+
+  <div class="grid grid-cols-1 gap-4">
+    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h4 class="font-semibold">Atlas Sales Copilot</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Laura Nunez</p>
+          <p class="mt-1 text-xs"><span class="rounded-full bg-green-200 px-2 py-1 font-semibold text-green-800">Activo</span></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="rounded-full border border-slate-300 px-3 py-1 text-xs dark:border-slate-700" data-collapse-target="agent-s1">Skills</button>
+          <div class="dropdown">
+            <button data-dropdown-target="a1" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button>
+            <div id="a1" class="dropdown-menu" hidden>
+              <button class="dropdown-item" data-modal-open data-modal-title="Prompt del sistema" data-modal-content="<p>Eres Atlas, especializado en seguimiento de leads B2B y resumen de llamadas.</p>">Configurar</button>
+              <button class="dropdown-item">Eliminar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul id="agent-s1" class="mt-3 hidden list-disc space-y-1 pl-6 text-sm text-slate-700 dark:text-slate-200">
+        <li>Web Browsing</li>
+        <li>CRM Sync</li>
+        <li>Email Drafting</li>
+      </ul>
+    </article>
+
+    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h4 class="font-semibold">Nova Support Guard</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Rocio Cifuentes</p>
+          <p class="mt-1 text-xs"><span class="rounded-full bg-red-200 px-2 py-1 font-semibold text-red-800">Fallando</span></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="rounded-full border border-slate-300 px-3 py-1 text-xs dark:border-slate-700" data-collapse-target="agent-s2">Skills</button>
+          <div class="dropdown"><button data-dropdown-target="a2" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="a2" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Prompt del sistema" data-modal-content="<p>Monitoriza incidencias, valida logs y escala tickets criticos automaticamente.</p>">Configurar</button><button class="dropdown-item">Eliminar</button></div></div>
+        </div>
+      </div>
+      <ul id="agent-s2" class="mt-3 hidden list-disc space-y-1 pl-6 text-sm text-slate-700 dark:text-slate-200">
+        <li>Ticket Routing</li>
+        <li>Document Reader</li>
+      </ul>
+    </article>
+
+    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h4 class="font-semibold">Helix Finance Advisor</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Marina Luque</p>
+          <p class="mt-1 text-xs"><span class="rounded-full bg-green-200 px-2 py-1 font-semibold text-green-800">Activo</span></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="rounded-full border border-slate-300 px-3 py-1 text-xs dark:border-slate-700" data-collapse-target="agent-s3">Skills</button>
+          <div class="dropdown"><button data-dropdown-target="a3" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="a3" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Prompt del sistema" data-modal-content="<p>Interpreta KPI financieros y detecta desviaciones de flujo de caja semanal.</p>">Configurar</button><button class="dropdown-item">Eliminar</button></div></div>
+        </div>
+      </div>
+      <ul id="agent-s3" class="mt-3 hidden list-disc space-y-1 pl-6 text-sm text-slate-700 dark:text-slate-200">
+        <li>Spreadsheet Reader</li>
+        <li>Forecasting Helper</li>
+      </ul>
+    </article>
+
+    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h4 class="font-semibold">Pulse Calendar Ops</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Jordi Pons</p>
+          <p class="mt-1 text-xs"><span class="rounded-full bg-slate-300 px-2 py-1 font-semibold text-slate-800">Inactivo</span></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="rounded-full border border-slate-300 px-3 py-1 text-xs dark:border-slate-700" data-collapse-target="agent-s4">Skills</button>
+          <div class="dropdown"><button data-dropdown-target="a4" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="a4" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Prompt del sistema" data-modal-content="<p>Gestiona calendarios ejecutivos, evita conflictos y sugiere bloques de foco.</p>">Configurar</button><button class="dropdown-item">Eliminar</button></div></div>
+        </div>
+      </div>
+      <ul id="agent-s4" class="mt-3 hidden list-disc space-y-1 pl-6 text-sm text-slate-700 dark:text-slate-200">
+        <li>Calendar Manager</li>
+        <li>Meeting Summaries</li>
+      </ul>
+    </article>
+  </div>
+</section>
