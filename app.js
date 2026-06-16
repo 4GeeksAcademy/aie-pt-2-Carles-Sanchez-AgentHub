@@ -12,7 +12,16 @@ const sectionConfig = {
 
 const contentNode = document.querySelector("#main-content");
 const titleNode = document.querySelector("#current-section-title");
-const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+const navMenuNode = document.querySelector("#nav-menu");
+
+const sectionOrder = [
+  "dashboard",
+  "usuarios",
+  "agentes",
+  "skills",
+  "contrataciones",
+  "errores"
+];
 
 const modalOverlay = document.querySelector("#modal-overlay");
 const modalTitle = document.querySelector("#modal-title");
@@ -22,6 +31,45 @@ const themeToggleButton = document.querySelector("#theme-toggle");
 const iconSun = document.querySelector("#icon-sun");
 const iconMoon = document.querySelector("#icon-moon");
 const themeLabel = document.querySelector("#theme-label");
+
+function renderSidebarMenu() {
+  navMenuNode.innerHTML = sectionOrder
+    .map((sectionId) => {
+      const section = sectionConfig[sectionId];
+      return `
+        <button
+          type="button"
+          data-section="${sectionId}"
+          class="nav-link flex w-full items-center justify-between rounded-xl border border-transparent px-4 py-3 text-left text-sm font-semibold text-slate-700 transition hover:border-[#C0C1FF] hover:bg-[#C0C1FF]/40 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800"
+        >
+          <span>${section.title}</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">→</span>
+        </button>
+      `;
+    })
+    .join("");
+}
+
+function getNavLinks() {
+  return Array.from(document.querySelectorAll(".nav-link"));
+}
+
+function updateActiveNav(sectionId) {
+  getNavLinks().forEach((link) => {
+    const isActive = link.dataset.section === sectionId;
+    link.classList.toggle("bg-[#3B82F6]", isActive);
+    link.classList.toggle("text-white", isActive);
+    link.classList.toggle("border-[#3B82F6]", isActive);
+    link.classList.toggle("shadow-sm", isActive);
+
+    link.classList.toggle("dark:bg-[#6366F1]", isActive);
+    link.classList.toggle("dark:border-[#6366F1]", isActive);
+    link.classList.toggle("dark:text-white", isActive);
+
+    link.classList.toggle("text-slate-700", !isActive);
+    link.classList.toggle("dark:text-slate-200", !isActive);
+  });
+}
 
 function setTheme(theme) {
   const root = document.documentElement;
@@ -42,16 +90,13 @@ function loadSavedTheme() {
     return;
   }
 
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  setTheme(prefersDark ? "dark" : "light");
+  setTheme("dark");
 }
 
 async function loadSection(sectionId) {
   const section = sectionConfig[sectionId] || sectionConfig.dashboard;
 
-  navLinks.forEach((link) => {
-    link.classList.toggle("is-active", link.dataset.section === sectionId);
-  });
+  updateActiveNav(sectionId);
 
   titleNode.textContent = section.title;
   contentNode.innerHTML = "<p class='p-4 text-sm'>Cargando contenido...</p>";
@@ -65,7 +110,7 @@ async function loadSection(sectionId) {
     const markup = await response.text();
     contentNode.innerHTML = markup;
 
-    // Reaplica el estado de tema tras inyectar vistas para mantener consistencia visual.
+    // Reaplica el estado del tema tras inyectar vistas para mantener consistencia visual.
     const activeTheme = document.documentElement.classList.contains("dark") ? "dark" : "light";
     setTheme(activeTheme);
   } catch (error) {
@@ -81,6 +126,31 @@ function closeAllDropdowns() {
   document.querySelectorAll(".dropdown-menu").forEach((menu) => {
     menu.hidden = true;
   });
+}
+
+function getModalContentFromTrigger(trigger) {
+  const templateId = trigger.dataset.modalTemplate;
+  if (templateId) {
+    const templateNode = document.getElementById(templateId);
+    if (templateNode?.content) {
+      return templateNode.innerHTML;
+    }
+  }
+
+  return trigger.dataset.modalContent || "Sin contenido";
+}
+
+function toggleCollapse(target, trigger) {
+  const isOpen = target.classList.contains("max-h-[28rem]");
+
+  target.classList.toggle("max-h-[28rem]", !isOpen);
+  target.classList.toggle("opacity-100", !isOpen);
+  target.classList.toggle("max-h-0", isOpen);
+  target.classList.toggle("opacity-0", isOpen);
+
+  if (trigger) {
+    trigger.textContent = isOpen ? "Mostrar skills" : "Ocultar skills";
+  }
 }
 
 function openModal(title, content) {
@@ -107,13 +177,13 @@ themeToggleButton.addEventListener("click", () => {
   setTheme(isDark ? "light" : "dark");
 });
 
-navLinks.forEach((button) => {
-  button.addEventListener("click", () => {
-    loadSection(button.dataset.section);
-  });
-});
-
 document.addEventListener("click", (event) => {
+  const navButton = event.target.closest(".nav-link");
+  if (navButton) {
+    loadSection(navButton.dataset.section);
+    return;
+  }
+
   const dropdownButton = event.target.closest("[data-dropdown-target]");
 
   if (dropdownButton) {
@@ -139,14 +209,14 @@ document.addEventListener("click", (event) => {
     const targetId = collapseTrigger.dataset.collapseTarget;
     const target = document.getElementById(targetId);
     if (target) {
-      target.classList.toggle("hidden");
+      toggleCollapse(target, collapseTrigger);
     }
   }
 
   const modalTrigger = event.target.closest("[data-modal-open]");
   if (modalTrigger) {
     const title = modalTrigger.dataset.modalTitle || "Detalle";
-    const content = modalTrigger.dataset.modalContent || "Sin contenido";
+    const content = getModalContentFromTrigger(modalTrigger);
     openModal(title, content);
   }
 
@@ -154,7 +224,12 @@ document.addEventListener("click", (event) => {
   if (resolveTrigger) {
     const row = resolveTrigger.closest("tr");
     if (row) {
+      if (row.dataset.resolved === "true") {
+        return;
+      }
+
       row.classList.add("opacity-60");
+      row.dataset.resolved = "true";
       row.querySelector("td:last-child")?.insertAdjacentHTML(
         "beforeend",
         '<span class="ml-2 rounded-full bg-green-200 px-2 py-1 text-xs font-semibold text-green-800">Resuelto</span>'
@@ -163,5 +238,6 @@ document.addEventListener("click", (event) => {
   }
 });
 
+renderSidebarMenu();
 loadSavedTheme();
 loadSection("dashboard");

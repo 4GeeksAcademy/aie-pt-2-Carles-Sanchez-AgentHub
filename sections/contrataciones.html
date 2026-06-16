@@ -1,50 +1,79 @@
-<section class="space-y-6">
-  <h3 class="panel-title">Contrataciones de Agentes</h3>
-
-  <div class="table-shell">
-    <table>
-      <thead class="bg-light-secondary/70 dark:bg-slate-800">
+<section>
+  <div class="overflow-x-auto rounded-2xl border border-[#C0C1FF] bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <table class="min-w-full text-sm">
+      <thead class="bg-[#D8E2FF] text-left text-xs uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-300">
         <tr>
-          <th>Cliente</th>
-          <th>Agente</th>
-          <th>Skills</th>
-          <th>Fechas</th>
-          <th>Importe</th>
-          <th>Acciones</th>
+          <th class="px-4 py-3">Cliente</th>
+          <th class="px-4 py-3">Agente</th>
+          <th class="px-4 py-3">Skills contratadas</th>
+          <th class="px-4 py-3">Fechas</th>
+          <th class="px-4 py-3">Importe</th>
+          <th class="px-4 py-3 text-right">Acciones</th>
         </tr>
       </thead>
-      <tbody>
-        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
-          <td>Xenon AI</td>
-          <td>Atlas Sales Copilot</td>
-          <td>Web Browsing, CRM Sync</td>
-          <td>01/05/2026 - 30/06/2026</td>
-          <td>€6,800</td>
-          <td><div class="dropdown"><button data-dropdown-target="c1" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="c1" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle de Contrato - Xenon AI" data-modal-content="<p><strong>Skills:</strong> Web Browsing (€1800), CRM Sync (€2200), Email Drafting (€2800)</p><p><strong>Periodo:</strong> 2 meses</p><p><strong>Total:</strong> €6800</p>">Ver detalle</button></div></div></td>
+      <tbody class="divide-y divide-[#C0C1FF] dark:divide-slate-700">
+        <tr class="bg-white dark:bg-slate-900">
+          <td class="px-4 py-3 font-semibold">Northline AI</td>
+          <td class="px-4 py-3">Scout Sales Bot</td>
+          <td class="px-4 py-3">Lead Enrichment, CRM Sync</td>
+          <td class="px-4 py-3">01/06/2026 - 30/06/2026</td>
+          <td class="px-4 py-3 font-bold">€3.200</td>
+          <td class="px-4 py-3 text-right">
+            <div class="dropdown relative inline-block">
+              <button type="button" data-dropdown-target="contract-menu-1" class="rounded-full border border-[#C0C1FF] p-2 hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800">⋮</button>
+              <div id="contract-menu-1" hidden class="dropdown-menu absolute right-0 z-20 mt-2 w-44 rounded-xl border border-[#C0C1FF] bg-white p-2 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+                <button type="button" data-modal-open data-modal-title="Detalle del contrato Northline AI" data-modal-content="<p><strong>Agente:</strong> Scout Sales Bot</p><p><strong>Periodo:</strong> Junio 2026</p><p><strong>Skills:</strong></p><ul><li>Lead Enrichment: €1.400</li><li>CRM Sync: €900</li><li>Mantenimiento base: €900</li></ul><p><strong>Total:</strong> €3.200</p>" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-700">Ver detalle</button>
+              </div>
+            </div>
+          </td>
         </tr>
-        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
-          <td>Tecton</td>
-          <td>Helix Finance Advisor</td>
-          <td>Spreadsheet Reader, Forecasting Helper</td>
-          <td>14/04/2026 - 14/07/2026</td>
-          <td>€8,250</td>
-          <td><div class="dropdown"><button data-dropdown-target="c2" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="c2" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle de Contrato - Tecton" data-modal-content="<p><strong>Skills:</strong> Spreadsheet Reader (€3250), Forecasting Helper (€5000)</p><p><strong>Periodo:</strong> 3 meses</p><p><strong>Total:</strong> €8250</p>">Ver detalle</button></div></div></td>
+
+        <tr class="bg-[#D8E2FF]/40 dark:bg-slate-800/60">
+          <td class="px-4 py-3 font-semibold">Orbital Tech</td>
+          <td class="px-4 py-3">Atlas Support AI</td>
+          <td class="px-4 py-3">Ticket Triage, Document Reader</td>
+          <td class="px-4 py-3">15/05/2026 - 15/06/2026</td>
+          <td class="px-4 py-3 font-bold">€4.450</td>
+          <td class="px-4 py-3 text-right">
+            <div class="dropdown relative inline-block">
+              <button type="button" data-dropdown-target="contract-menu-2" class="rounded-full border border-[#C0C1FF] p-2 hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800">⋮</button>
+              <div id="contract-menu-2" hidden class="dropdown-menu absolute right-0 z-20 mt-2 w-44 rounded-xl border border-[#C0C1FF] bg-white p-2 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+                <button type="button" data-modal-open data-modal-title="Detalle del contrato Orbital Tech" data-modal-content="<p><strong>Agente:</strong> Atlas Support AI</p><p><strong>Periodo:</strong> 15 mayo - 15 junio</p><p><strong>Skills:</strong></p><ul><li>Ticket Triage: €1.700</li><li>Document Reader: €1.600</li><li>Mantenimiento base: €1.150</li></ul><p><strong>Total:</strong> €4.450</p>" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-700">Ver detalle</button>
+              </div>
+            </div>
+          </td>
         </tr>
-        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
-          <td>Nova Biz</td>
-          <td>Nova Support Guard</td>
-          <td>Ticket Routing, Document Reader</td>
-          <td>20/03/2026 - 20/06/2026</td>
-          <td>€5,940</td>
-          <td><div class="dropdown"><button data-dropdown-target="c3" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="c3" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle de Contrato - Nova Biz" data-modal-content="<p><strong>Skills:</strong> Ticket Routing (€2400), Document Reader (€3540)</p><p><strong>Periodo:</strong> 3 meses</p><p><strong>Total:</strong> €5940</p>">Ver detalle</button></div></div></td>
+
+        <tr class="bg-white dark:bg-slate-900">
+          <td class="px-4 py-3 font-semibold">Solari Consulting</td>
+          <td class="px-4 py-3">Pulse Recruiting AI</td>
+          <td class="px-4 py-3">CV Parser, Calendar Sync</td>
+          <td class="px-4 py-3">01/04/2026 - 31/05/2026</td>
+          <td class="px-4 py-3 font-bold">€2.980</td>
+          <td class="px-4 py-3 text-right">
+            <div class="dropdown relative inline-block">
+              <button type="button" data-dropdown-target="contract-menu-3" class="rounded-full border border-[#C0C1FF] p-2 hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800">⋮</button>
+              <div id="contract-menu-3" hidden class="dropdown-menu absolute right-0 z-20 mt-2 w-44 rounded-xl border border-[#C0C1FF] bg-white p-2 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+                <button type="button" data-modal-open data-modal-title="Detalle del contrato Solari Consulting" data-modal-content="<p><strong>Agente:</strong> Pulse Recruiting AI</p><p><strong>Periodo:</strong> Abril - Mayo 2026</p><p><strong>Skills:</strong></p><ul><li>CV Parser: €1.150</li><li>Calendar Sync: €780</li><li>Mantenimiento base: €1.050</li></ul><p><strong>Total:</strong> €2.980</p>" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-700">Ver detalle</button>
+              </div>
+            </div>
+          </td>
         </tr>
-        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
-          <td>Pulso</td>
-          <td>Pulse Calendar Ops</td>
-          <td>Calendar Manager, Meeting Summaries</td>
-          <td>05/02/2026 - 05/05/2026</td>
-          <td>€3,780</td>
-          <td><div class="dropdown"><button data-dropdown-target="c4" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="c4" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle de Contrato - Pulso" data-modal-content="<p><strong>Skills:</strong> Calendar Manager (€1500), Meeting Summaries (€2280)</p><p><strong>Periodo:</strong> 3 meses</p><p><strong>Total:</strong> €3780</p>">Ver detalle</button></div></div></td>
+
+        <tr class="bg-[#D8E2FF]/40 dark:bg-slate-800/60">
+          <td class="px-4 py-3 font-semibold">NovaGen</td>
+          <td class="px-4 py-3">Ops Guardian</td>
+          <td class="px-4 py-3">System Monitor, Error Trace Analyzer</td>
+          <td class="px-4 py-3">01/03/2026 - 30/04/2026</td>
+          <td class="px-4 py-3 font-bold">€3.760</td>
+          <td class="px-4 py-3 text-right">
+            <div class="dropdown relative inline-block">
+              <button type="button" data-dropdown-target="contract-menu-4" class="rounded-full border border-[#C0C1FF] p-2 hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800">⋮</button>
+              <div id="contract-menu-4" hidden class="dropdown-menu absolute right-0 z-20 mt-2 w-44 rounded-xl border border-[#C0C1FF] bg-white p-2 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+                <button type="button" data-modal-open data-modal-title="Detalle del contrato NovaGen" data-modal-content="<p><strong>Agente:</strong> Ops Guardian</p><p><strong>Periodo:</strong> Marzo - Abril 2026</p><p><strong>Skills:</strong></p><ul><li>System Monitor: €1.450</li><li>Error Trace Analyzer: €1.180</li><li>Mantenimiento base: €1.130</li></ul><p><strong>Total:</strong> €3.760</p>" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-700">Ver detalle</button>
+              </div>
+            </div>
+          </td>
         </tr>
       </tbody>
     </table>

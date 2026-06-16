@@ -1,84 +1,128 @@
-<section class="space-y-6">
-  <h3 class="panel-title">Gestion de Agentes</h3>
-
-  <div class="grid grid-cols-1 gap-4">
-    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h4 class="font-semibold">Atlas Sales Copilot</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Laura Nunez</p>
-          <p class="mt-1 text-xs"><span class="rounded-full bg-green-200 px-2 py-1 font-semibold text-green-800">Activo</span></p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button class="rounded-full border border-slate-300 px-3 py-1 text-xs dark:border-slate-700" data-collapse-target="agent-s1">Skills</button>
-          <div class="dropdown">
-            <button data-dropdown-target="a1" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button>
-            <div id="a1" class="dropdown-menu" hidden>
-              <button class="dropdown-item" data-modal-open data-modal-title="Prompt del sistema" data-modal-content="<p>Eres Atlas, especializado en seguimiento de leads B2B y resumen de llamadas.</p>">Configurar</button>
-              <button class="dropdown-item">Eliminar</button>
-            </div>
-          </div>
+<section class="grid gap-4">
+  <article class="rounded-2xl border-2 border-dashed border-[#6366F1] bg-white p-5 shadow-sm dark:bg-slate-900">
+    <div class="mb-3 flex items-start justify-between gap-3">
+      <div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Sales Qualifier</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Carla Pons</p>
+      </div>
+      <div class="dropdown relative">
+        <button type="button" data-dropdown-target="agent-dd-1" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+          <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+        </button>
+        <div id="agent-dd-1" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+          <button type="button" data-modal-open data-modal-title="Configurar Sales Qualifier" data-modal-template="agent-config-1" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Configurar</button>
+          <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
         </div>
       </div>
-      <ul id="agent-s1" class="mt-3 hidden list-disc space-y-1 pl-6 text-sm text-slate-700 dark:text-slate-200">
-        <li>Web Browsing</li>
-        <li>CRM Sync</li>
-        <li>Email Drafting</li>
-      </ul>
-    </article>
+    </div>
 
-    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h4 class="font-semibold">Nova Support Guard</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Rocio Cifuentes</p>
-          <p class="mt-1 text-xs"><span class="rounded-full bg-red-200 px-2 py-1 font-semibold text-red-800">Fallando</span></p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button class="rounded-full border border-slate-300 px-3 py-1 text-xs dark:border-slate-700" data-collapse-target="agent-s2">Skills</button>
-          <div class="dropdown"><button data-dropdown-target="a2" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="a2" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Prompt del sistema" data-modal-content="<p>Monitoriza incidencias, valida logs y escala tickets criticos automaticamente.</p>">Configurar</button><button class="dropdown-item">Eliminar</button></div></div>
+    <div class="mb-4"><span class="rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800">Activo</span></div>
+
+    <button type="button" data-collapse-target="agent-skills-1" class="inline-flex items-center gap-2 rounded-lg border border-[#C0C1FF] px-3 py-2 text-sm font-semibold hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800">
+      Mostrar skills
+    </button>
+    <div id="agent-skills-1" data-collapse-content class="max-h-0 overflow-hidden opacity-0 transition-all duration-300">
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+        <li>Web Navigation</li>
+        <li>CRM Writer</li>
+        <li>Calendar Sync</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="rounded-2xl border-2 border-dashed border-[#3B82F6] bg-white p-5 shadow-sm dark:bg-slate-900">
+    <div class="mb-3 flex items-start justify-between gap-3">
+      <div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Contract Reviewer</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Diego Lobo</p>
+      </div>
+      <div class="dropdown relative">
+        <button type="button" data-dropdown-target="agent-dd-2" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+          <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+        </button>
+        <div id="agent-dd-2" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+          <button type="button" data-modal-open data-modal-title="Configurar Contract Reviewer" data-modal-template="agent-config-2" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Configurar</button>
+          <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
         </div>
       </div>
-      <ul id="agent-s2" class="mt-3 hidden list-disc space-y-1 pl-6 text-sm text-slate-700 dark:text-slate-200">
-        <li>Ticket Routing</li>
-        <li>Document Reader</li>
-      </ul>
-    </article>
+    </div>
 
-    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h4 class="font-semibold">Helix Finance Advisor</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Marina Luque</p>
-          <p class="mt-1 text-xs"><span class="rounded-full bg-green-200 px-2 py-1 font-semibold text-green-800">Activo</span></p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button class="rounded-full border border-slate-300 px-3 py-1 text-xs dark:border-slate-700" data-collapse-target="agent-s3">Skills</button>
-          <div class="dropdown"><button data-dropdown-target="a3" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="a3" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Prompt del sistema" data-modal-content="<p>Interpreta KPI financieros y detecta desviaciones de flujo de caja semanal.</p>">Configurar</button><button class="dropdown-item">Eliminar</button></div></div>
+    <div class="mb-4"><span class="rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800">Inactivo</span></div>
+
+    <button type="button" data-collapse-target="agent-skills-2" class="inline-flex items-center gap-2 rounded-lg border border-[#C0C1FF] px-3 py-2 text-sm font-semibold hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800">
+      Mostrar skills
+    </button>
+    <div id="agent-skills-2" data-collapse-content class="max-h-0 overflow-hidden opacity-0 transition-all duration-300">
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+        <li>PDF Reader</li>
+        <li>Clause Comparator</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="rounded-2xl border-2 border-dashed border-[#D16900] bg-white p-5 shadow-sm dark:bg-slate-900">
+    <div class="mb-3 flex items-start justify-between gap-3">
+      <div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Support Concierge</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Nora Vidal</p>
+      </div>
+      <div class="dropdown relative">
+        <button type="button" data-dropdown-target="agent-dd-3" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+          <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+        </button>
+        <div id="agent-dd-3" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+          <button type="button" data-modal-open data-modal-title="Configurar Support Concierge" data-modal-template="agent-config-3" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Configurar</button>
+          <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
         </div>
       </div>
-      <ul id="agent-s3" class="mt-3 hidden list-disc space-y-1 pl-6 text-sm text-slate-700 dark:text-slate-200">
-        <li>Spreadsheet Reader</li>
-        <li>Forecasting Helper</li>
-      </ul>
-    </article>
+    </div>
 
-    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h4 class="font-semibold">Pulse Calendar Ops</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Jordi Pons</p>
-          <p class="mt-1 text-xs"><span class="rounded-full bg-slate-300 px-2 py-1 font-semibold text-slate-800">Inactivo</span></p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button class="rounded-full border border-slate-300 px-3 py-1 text-xs dark:border-slate-700" data-collapse-target="agent-s4">Skills</button>
-          <div class="dropdown"><button data-dropdown-target="a4" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="a4" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Prompt del sistema" data-modal-content="<p>Gestiona calendarios ejecutivos, evita conflictos y sugiere bloques de foco.</p>">Configurar</button><button class="dropdown-item">Eliminar</button></div></div>
+    <div class="mb-4"><span class="rounded-full bg-rose-100 px-2 py-1 text-xs font-semibold text-rose-700">Fallando</span></div>
+
+    <button type="button" data-collapse-target="agent-skills-3" class="inline-flex items-center gap-2 rounded-lg border border-[#C0C1FF] px-3 py-2 text-sm font-semibold hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800">
+      Mostrar skills
+    </button>
+    <div id="agent-skills-3" data-collapse-content class="max-h-0 overflow-hidden opacity-0 transition-all duration-300">
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+        <li>Email Categorizer</li>
+        <li>FAQ Auto Reply</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="rounded-2xl border-2 border-dashed border-[#6366F1] bg-white p-5 shadow-sm dark:bg-slate-900">
+    <div class="mb-3 flex items-start justify-between gap-3">
+      <div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Forecast Analyst</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Propietario: Luis Mena</p>
+      </div>
+      <div class="dropdown relative">
+        <button type="button" data-dropdown-target="agent-dd-4" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+          <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+        </button>
+        <div id="agent-dd-4" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+          <button type="button" data-modal-open data-modal-title="Configurar Forecast Analyst" data-modal-template="agent-config-4" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Configurar</button>
+          <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
         </div>
       </div>
-      <ul id="agent-s4" class="mt-3 hidden list-disc space-y-1 pl-6 text-sm text-slate-700 dark:text-slate-200">
-        <li>Calendar Manager</li>
-        <li>Meeting Summaries</li>
+    </div>
+
+    <div class="mb-4"><span class="rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800">Activo</span></div>
+
+    <button type="button" data-collapse-target="agent-skills-4" class="inline-flex items-center gap-2 rounded-lg border border-[#C0C1FF] px-3 py-2 text-sm font-semibold hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800">
+      Mostrar skills
+    </button>
+    <div id="agent-skills-4" data-collapse-content class="max-h-0 overflow-hidden opacity-0 transition-all duration-300">
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+        <li>BI Connector</li>
+        <li>KPI Narrator</li>
+        <li>Spreadsheet Sync</li>
       </ul>
-    </article>
-  </div>
+    </div>
+  </article>
+
+  <template id="agent-config-1"><div class="space-y-2"><p class="font-semibold">Prompt de sistema:</p><p>Actua como SDR senior. Prioriza leads con score mayor a 70, valida fit de ICP y sugiere siguiente paso comercial.</p></div></template>
+  <template id="agent-config-2"><div class="space-y-2"><p class="font-semibold">Prompt de sistema:</p><p>Analiza contratos, detecta clausulas de riesgo y compara con plantilla legal de referencia antes de aprobar.</p></div></template>
+  <template id="agent-config-3"><div class="space-y-2"><p class="font-semibold">Prompt de sistema:</p><p>Resuelve tickets L1 con tono empatico. Si no hay respuesta en base de conocimiento, escala a humano.</p></div></template>
+  <template id="agent-config-4"><div class="space-y-2"><p class="font-semibold">Prompt de sistema:</p><p>Consolida datos de ventas semanales y explica variaciones con foco en desviaciones de forecast.</p></div></template>
 </section>

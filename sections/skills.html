@@ -1,54 +1,90 @@
 <section class="space-y-6">
-  <h3 class="panel-title">Catalogo de Skills</h3>
-
-  <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-light-neutral/50 px-5 py-4 text-sm leading-6 dark:border-slate-600 dark:bg-slate-900/60">
-    En AgentHub, una skill representa una capacidad concreta que puede equiparse a un agente para ejecutar tareas especificas de negocio.
-    Combinar skills permite crear agentes especializados para soporte, ventas, finanzas y operaciones.
+  <div class="mx-auto max-w-4xl rounded-2xl border-2 border-dashed border-[#6366F1] bg-white/70 p-5 text-center shadow-sm dark:bg-slate-900/70">
+    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+      Una skill en AgentHub es una capacidad modular que amplifica lo que un agente puede hacer: navegar por web, leer documentos, conectar datos o ejecutar flujos operativos.
+    </p>
   </div>
 
-  <div class="grid grid-cols-1 gap-4">
-    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
-      <div class="flex items-start justify-between gap-3">
+  <div class="grid gap-4">
+    <article class="rounded-2xl border-2 border-dashed border-[#3B82F6] bg-white p-5 shadow-sm dark:bg-slate-900">
+      <div class="flex items-start justify-between gap-4">
         <div>
-          <h4 class="font-semibold">Web Browsing</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Permite buscar y verificar informacion en sitios externos.</p>
-          <p class="mt-2 text-xs font-semibold text-slate-700 dark:text-slate-200">Agentes habilitados: 12</p>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Web Navigation</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Permite consultar fuentes externas y extraer informacion de paginas publicas.</p>
+          <p class="mt-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">17 agentes habilitados</p>
         </div>
-        <div class="dropdown"><button data-dropdown-target="sk1" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="sk1" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle Skill: Web Browsing" data-modal-content="<p><strong>Uso:</strong> investigacion de mercado, monitoreo de competencia y validacion de fuentes.</p>">Ver detalle</button><button class="dropdown-item">Eliminar</button></div></div>
+        <div class="dropdown relative">
+          <button type="button" data-dropdown-target="skill-dd-1" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+          </button>
+          <div id="skill-dd-1" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+            <button type="button" data-modal-open data-modal-title="Detalle de Web Navigation" data-modal-template="skill-detail-1" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Ver detalle</button>
+            <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
+          </div>
+        </div>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
-      <div class="flex items-start justify-between gap-3">
+    <article class="rounded-2xl border-2 border-dashed border-[#6366F1] bg-white p-5 shadow-sm dark:bg-slate-900">
+      <div class="flex items-start justify-between gap-4">
         <div>
-          <h4 class="font-semibold">Document Reader</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Lee PDFs, manuales y reportes para extraer contexto.</p>
-          <p class="mt-2 text-xs font-semibold text-slate-700 dark:text-slate-200">Agentes habilitados: 9</p>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">PDF Reader</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Procesa y resume documentos tecnicos, contratos y reportes.</p>
+          <p class="mt-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">12 agentes habilitados</p>
         </div>
-        <div class="dropdown"><button data-dropdown-target="sk2" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="sk2" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle Skill: Document Reader" data-modal-content="<p><strong>Uso:</strong> parseo de contratos, SOPs y notas de cumplimiento.</p>">Ver detalle</button><button class="dropdown-item">Eliminar</button></div></div>
+        <div class="dropdown relative">
+          <button type="button" data-dropdown-target="skill-dd-2" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+          </button>
+          <div id="skill-dd-2" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+            <button type="button" data-modal-open data-modal-title="Detalle de PDF Reader" data-modal-template="skill-detail-2" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Ver detalle</button>
+            <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
+          </div>
+        </div>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
-      <div class="flex items-start justify-between gap-3">
+    <article class="rounded-2xl border-2 border-dashed border-[#D16900] bg-white p-5 shadow-sm dark:bg-slate-900">
+      <div class="flex items-start justify-between gap-4">
         <div>
-          <h4 class="font-semibold">Calendar Manager</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Organiza reuniones y reasigna eventos automaticamente.</p>
-          <p class="mt-2 text-xs font-semibold text-slate-700 dark:text-slate-200">Agentes habilitados: 5</p>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Calendar Sync</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Gestiona eventos y coordina reuniones de forma automatizada.</p>
+          <p class="mt-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">9 agentes habilitados</p>
         </div>
-        <div class="dropdown"><button data-dropdown-target="sk3" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="sk3" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle Skill: Calendar Manager" data-modal-content="<p><strong>Uso:</strong> sincronizacion de agendas y optimizacion de slots.</p>">Ver detalle</button><button class="dropdown-item">Eliminar</button></div></div>
+        <div class="dropdown relative">
+          <button type="button" data-dropdown-target="skill-dd-3" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+          </button>
+          <div id="skill-dd-3" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+            <button type="button" data-modal-open data-modal-title="Detalle de Calendar Sync" data-modal-template="skill-detail-3" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Ver detalle</button>
+            <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
+          </div>
+        </div>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
-      <div class="flex items-start justify-between gap-3">
+    <article class="rounded-2xl border-2 border-dashed border-[#6366F1] bg-white p-5 shadow-sm dark:bg-slate-900">
+      <div class="flex items-start justify-between gap-4">
         <div>
-          <h4 class="font-semibold">Ticket Routing</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300">Clasifica incidencias y las envia al flujo correcto.</p>
-          <p class="mt-2 text-xs font-semibold text-slate-700 dark:text-slate-200">Agentes habilitados: 7</p>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">BI Connector</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Conecta dashboards de negocio y permite consultas en lenguaje natural.</p>
+          <p class="mt-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">14 agentes habilitados</p>
         </div>
-        <div class="dropdown"><button data-dropdown-target="sk4" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="sk4" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle Skill: Ticket Routing" data-modal-content="<p><strong>Uso:</strong> priorizacion automatica y reduccion de tiempos de respuesta.</p>">Ver detalle</button><button class="dropdown-item">Eliminar</button></div></div>
+        <div class="dropdown relative">
+          <button type="button" data-dropdown-target="skill-dd-4" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+            <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+          </button>
+          <div id="skill-dd-4" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+            <button type="button" data-modal-open data-modal-title="Detalle de BI Connector" data-modal-template="skill-detail-4" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Ver detalle</button>
+            <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
+          </div>
+        </div>
       </div>
     </article>
   </div>
+
+  <template id="skill-detail-1"><div class="space-y-2"><p><strong>Tipo:</strong> Navegacion</p><p><strong>Uso principal:</strong> Investigacion comercial.</p></div></template>
+  <template id="skill-detail-2"><div class="space-y-2"><p><strong>Tipo:</strong> Lectura documental</p><p><strong>Uso principal:</strong> Analisis de contratos.</p></div></template>
+  <template id="skill-detail-3"><div class="space-y-2"><p><strong>Tipo:</strong> Productividad</p><p><strong>Uso principal:</strong> Agenda automatizada.</p></div></template>
+  <template id="skill-detail-4"><div class="space-y-2"><p><strong>Tipo:</strong> Datos</p><p><strong>Uso principal:</strong> Consultas de KPIs en tiempo real.</p></div></template>
 </section>

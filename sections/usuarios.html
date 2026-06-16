@@ -1,62 +1,112 @@
-<section class="space-y-6">
-  <h3 class="panel-title">Gestion de Usuarios</h3>
-
-  <div class="table-shell">
-    <table>
-      <thead class="bg-light-secondary/70 dark:bg-slate-800">
+<section class="space-y-4">
+  <div class="overflow-x-auto rounded-2xl border border-[#C0C1FF] bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <table class="min-w-full text-left text-sm">
+      <thead class="bg-[#D8E2FF] text-slate-700 dark:bg-slate-800 dark:text-slate-200">
         <tr>
-          <th>Nombre</th>
-          <th>Email</th>
-          <th>Plan</th>
-          <th>Estado</th>
-          <th>Acciones</th>
+          <th class="px-4 py-3 font-semibold">Nombre</th>
+          <th class="px-4 py-3 font-semibold">Mail</th>
+          <th class="px-4 py-3 font-semibold">Plan</th>
+          <th class="px-4 py-3 font-semibold">Estado</th>
+          <th class="px-4 py-3 text-right font-semibold">Acciones</th>
         </tr>
       </thead>
-      <tbody>
-        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
-          <td>Laura Nunez</td>
-          <td>laura@xenon.ai</td>
-          <td>Enterprise</td>
-          <td><span class="rounded-full bg-green-200 px-2 py-1 text-xs font-semibold text-green-800">Activo</span></td>
-          <td>
-            <div class="dropdown">
-              <button data-dropdown-target="u1" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button>
-              <div id="u1" class="dropdown-menu" hidden>
-                <button class="dropdown-item" data-modal-open data-modal-title="Detalle de Laura Nunez" data-modal-content="<p><strong>Empresa:</strong> Xenon AI</p><p><strong>Plan:</strong> Enterprise</p><p><strong>Agentes activos:</strong> 8</p>">Ver detalle</button>
-                <button class="dropdown-item">Eliminar</button>
+      <tbody class="divide-y divide-[#C0C1FF] dark:divide-slate-700">
+        <tr class="odd:bg-white even:bg-[#D8E2FF]/60 dark:odd:bg-slate-900 dark:even:bg-slate-800/70">
+          <td class="px-4 py-3 font-medium">Carla Pons</td>
+          <td class="px-4 py-3">carla@northflow.io</td>
+          <td class="px-4 py-3">Enterprise</td>
+          <td class="px-4 py-3"><span class="rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800">Activo</span></td>
+          <td class="relative px-4 py-3 text-right">
+            <div class="dropdown inline-block">
+              <button type="button" data-dropdown-target="user-dd-1" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+                <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+              </button>
+              <div id="user-dd-1" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+                <button type="button" data-modal-open data-modal-title="Detalle de Carla Pons" data-modal-template="user-detail-1" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Ver Detalle</button>
+                <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
               </div>
             </div>
           </td>
         </tr>
-        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
-          <td>Carlos Ayala</td>
-          <td>carlos@avance.io</td>
-          <td>Pro</td>
-          <td><span class="rounded-full bg-blue-200 px-2 py-1 text-xs font-semibold text-blue-800">Trial</span></td>
-          <td><div class="dropdown"><button data-dropdown-target="u2" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="u2" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle de Carlos Ayala" data-modal-content="<p><strong>Empresa:</strong> Avance</p><p><strong>Plan:</strong> Pro</p><p><strong>Agentes:</strong> 3</p>">Ver detalle</button><button class="dropdown-item">Eliminar</button></div></div></td>
+
+        <tr class="odd:bg-white even:bg-[#D8E2FF]/60 dark:odd:bg-slate-900 dark:even:bg-slate-800/70">
+          <td class="px-4 py-3 font-medium">Luis Mena</td>
+          <td class="px-4 py-3">luis@zenbank.com</td>
+          <td class="px-4 py-3">Pro</td>
+          <td class="px-4 py-3"><span class="rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800">Pendiente</span></td>
+          <td class="relative px-4 py-3 text-right">
+            <div class="dropdown inline-block">
+              <button type="button" data-dropdown-target="user-dd-2" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+                <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+              </button>
+              <div id="user-dd-2" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+                <button type="button" data-modal-open data-modal-title="Detalle de Luis Mena" data-modal-template="user-detail-2" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Ver Detalle</button>
+                <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
+              </div>
+            </div>
+          </td>
         </tr>
-        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
-          <td>Marina Luque</td>
-          <td>marina@tecton.com</td>
-          <td>Enterprise</td>
-          <td><span class="rounded-full bg-green-200 px-2 py-1 text-xs font-semibold text-green-800">Activo</span></td>
-          <td><div class="dropdown"><button data-dropdown-target="u3" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="u3" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle de Marina Luque" data-modal-content="<p><strong>Empresa:</strong> Tecton</p><p><strong>Plan:</strong> Enterprise</p><p><strong>Agentes:</strong> 11</p>">Ver detalle</button><button class="dropdown-item">Eliminar</button></div></div></td>
+
+        <tr class="odd:bg-white even:bg-[#D8E2FF]/60 dark:odd:bg-slate-900 dark:even:bg-slate-800/70">
+          <td class="px-4 py-3 font-medium">Paula Rico</td>
+          <td class="px-4 py-3">paula@globex.ai</td>
+          <td class="px-4 py-3">Starter</td>
+          <td class="px-4 py-3"><span class="rounded-full bg-slate-200 px-2 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-700 dark:text-slate-200">Inactivo</span></td>
+          <td class="relative px-4 py-3 text-right">
+            <div class="dropdown inline-block">
+              <button type="button" data-dropdown-target="user-dd-3" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+                <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+              </button>
+              <div id="user-dd-3" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+                <button type="button" data-modal-open data-modal-title="Detalle de Paula Rico" data-modal-template="user-detail-3" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Ver Detalle</button>
+                <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
+              </div>
+            </div>
+          </td>
         </tr>
-        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
-          <td>Jordi Pons</td>
-          <td>jordi@pulso.ai</td>
-          <td>Basic</td>
-          <td><span class="rounded-full bg-yellow-200 px-2 py-1 text-xs font-semibold text-yellow-800">Pendiente</span></td>
-          <td><div class="dropdown"><button data-dropdown-target="u4" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="u4" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle de Jordi Pons" data-modal-content="<p><strong>Empresa:</strong> Pulso</p><p><strong>Plan:</strong> Basic</p><p><strong>Agentes:</strong> 1</p>">Ver detalle</button><button class="dropdown-item">Eliminar</button></div></div></td>
+
+        <tr class="odd:bg-white even:bg-[#D8E2FF]/60 dark:odd:bg-slate-900 dark:even:bg-slate-800/70">
+          <td class="px-4 py-3 font-medium">Diego Lobo</td>
+          <td class="px-4 py-3">diego@orionlabs.dev</td>
+          <td class="px-4 py-3">Enterprise</td>
+          <td class="px-4 py-3"><span class="rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800">Activo</span></td>
+          <td class="relative px-4 py-3 text-right">
+            <div class="dropdown inline-block">
+              <button type="button" data-dropdown-target="user-dd-4" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+                <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+              </button>
+              <div id="user-dd-4" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+                <button type="button" data-modal-open data-modal-title="Detalle de Diego Lobo" data-modal-template="user-detail-4" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Ver Detalle</button>
+                <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
+              </div>
+            </div>
+          </td>
         </tr>
-        <tr class="odd:bg-white even:bg-light-neutral/40 dark:odd:bg-slate-900 dark:even:bg-slate-800/60">
-          <td>Rocio Cifuentes</td>
-          <td>rocio@nova.biz</td>
-          <td>Pro</td>
-          <td><span class="rounded-full bg-green-200 px-2 py-1 text-xs font-semibold text-green-800">Activo</span></td>
-          <td><div class="dropdown"><button data-dropdown-target="u5" class="rounded-full border border-slate-300 px-2 py-1 dark:border-slate-700">⋮</button><div id="u5" class="dropdown-menu" hidden><button class="dropdown-item" data-modal-open data-modal-title="Detalle de Rocio Cifuentes" data-modal-content="<p><strong>Empresa:</strong> Nova Biz</p><p><strong>Plan:</strong> Pro</p><p><strong>Agentes:</strong> 4</p>">Ver detalle</button><button class="dropdown-item">Eliminar</button></div></div></td>
+
+        <tr class="odd:bg-white even:bg-[#D8E2FF]/60 dark:odd:bg-slate-900 dark:even:bg-slate-800/70">
+          <td class="px-4 py-3 font-medium">Nora Vidal</td>
+          <td class="px-4 py-3">nora@merakihealth.com</td>
+          <td class="px-4 py-3">Pro</td>
+          <td class="px-4 py-3"><span class="rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800">Activo</span></td>
+          <td class="relative px-4 py-3 text-right">
+            <div class="dropdown inline-block">
+              <button type="button" data-dropdown-target="user-dd-5" class="rounded-full border border-[#C0C1FF] p-2 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:hover:bg-slate-800" aria-label="Abrir acciones">
+                <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><circle cx="10" cy="4" r="1.5"></circle><circle cx="10" cy="10" r="1.5"></circle><circle cx="10" cy="16" r="1.5"></circle></svg>
+              </button>
+              <div id="user-dd-5" class="dropdown-menu absolute right-0 z-10 mt-2 w-40 rounded-xl border border-[#C0C1FF] bg-white p-1 shadow-lg dark:border-slate-600 dark:bg-slate-900" hidden>
+                <button type="button" data-modal-open data-modal-title="Detalle de Nora Vidal" data-modal-template="user-detail-5" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#D8E2FF] dark:hover:bg-slate-800">Ver Detalle</button>
+                <button type="button" class="block w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30">Eliminar</button>
+              </div>
+            </div>
+          </td>
         </tr>
       </tbody>
     </table>
   </div>
+
+  <template id="user-detail-1"><div class="space-y-2"><p><strong>Empresa:</strong> NorthFlow</p><p><strong>Agentes activos:</strong> 11</p><p><strong>Ultimo acceso:</strong> 2026-06-14 09:21</p></div></template>
+  <template id="user-detail-2"><div class="space-y-2"><p><strong>Empresa:</strong> ZenBank</p><p><strong>Agentes activos:</strong> 4</p><p><strong>Ultimo acceso:</strong> 2026-06-13 17:05</p></div></template>
+  <template id="user-detail-3"><div class="space-y-2"><p><strong>Empresa:</strong> Globex AI</p><p><strong>Agentes activos:</strong> 0</p><p><strong>Ultimo acceso:</strong> 2026-05-29 10:12</p></div></template>
+  <template id="user-detail-4"><div class="space-y-2"><p><strong>Empresa:</strong> Orion Labs</p><p><strong>Agentes activos:</strong> 17</p><p><strong>Ultimo acceso:</strong> 2026-06-15 08:44</p></div></template>
+  <template id="user-detail-5"><div class="space-y-2"><p><strong>Empresa:</strong> Meraki Health</p><p><strong>Agentes activos:</strong> 9</p><p><strong>Ultimo acceso:</strong> 2026-06-15 12:08</p></div></template>
 </section>

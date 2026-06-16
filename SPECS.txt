@@ -130,7 +130,7 @@ Los siguientes elementos deben ser reutilizables en todas las vistas:
 
 # Contexto de la Salida
 
-- Panel de administración profesional y utilizable como referencia de desarrollo futuro, con HTML y CSS separados.
+- Panel de administración profesional y utilizable como referencia de desarrollo futuro.
 - Datos hardcodeados.
 - Sin API ni backend.
 - Interacciones usables y comportamiento visual acorde a lo especificado.

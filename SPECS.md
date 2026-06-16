@@ -130,8 +130,20 @@ Los siguientes elementos deben ser reutilizables en todas las vistas:
 
 # Contexto de la Salida
 
-- Panel de administración profesional y utilizable como referencia de desarrollo futuro, con HTML y CSS separados.
+- Panel de administración profesional y utilizable como referencia de desarrollo futuro.
 - Datos hardcodeados.
 - Sin API ni backend.
 - Interacciones usables y comportamiento visual acorde a lo especificado.
 - Layout visible en viewports desktop y tablet.
+
+
+# Color Palette (oscuro): 
+- Primary: #3B82F6
+- Secondary: #6366F1
+- Tertiary: #D16900
+- Neutral: #0F172A
+# Color Palette (claro):
+- Primary: #D8E2FF
+- Secondary: #C0C1FF
+- Tertiary: #FFDCC6
+- Neutral: #DAE2FD
