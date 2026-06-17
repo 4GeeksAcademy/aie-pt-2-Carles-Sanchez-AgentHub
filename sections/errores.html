@@ -1,13 +1,15 @@
-<section>
+<section aria-labelledby="errores-heading">
+  <h3 id="errores-heading" class="sr-only">Log de Errores</h3>
   <div class="overflow-x-auto rounded-2xl border border-[#C0C1FF] bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
     <table class="min-w-full text-sm">
+      <caption class="sr-only">Registro de errores de ejecucion de agentes</caption>
       <thead class="bg-[#D8E2FF] text-left text-xs uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-300">
         <tr>
-          <th class="px-4 py-3">Timestamp</th>
-          <th class="px-4 py-3">Agente</th>
-          <th class="px-4 py-3">Tipo</th>
-          <th class="px-4 py-3">Descripción</th>
-          <th class="px-4 py-3 text-right">Acciones</th>
+          <th scope="col" class="px-4 py-3">Timestamp</th>
+          <th scope="col" class="px-4 py-3">Agente</th>
+          <th scope="col" class="px-4 py-3">Tipo</th>
+          <th scope="col" class="px-4 py-3">Descripción</th>
+          <th scope="col" class="px-4 py-3 text-right">Acciones</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-[#C0C1FF] dark:divide-slate-700">

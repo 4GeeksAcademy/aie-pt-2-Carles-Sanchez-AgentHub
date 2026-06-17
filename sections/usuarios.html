@@ -1,13 +1,15 @@
-<section class="space-y-4">
+<section class="space-y-4" aria-labelledby="usuarios-heading">
+  <h3 id="usuarios-heading" class="sr-only">Gestion de Usuarios</h3>
   <div class="overflow-x-auto rounded-2xl border border-[#C0C1FF] bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
     <table class="min-w-full text-left text-sm">
+      <caption class="sr-only">Listado de usuarios registrados en AgentHub</caption>
       <thead class="bg-[#D8E2FF] text-slate-700 dark:bg-slate-800 dark:text-slate-200">
         <tr>
-          <th class="px-4 py-3 font-semibold">Nombre</th>
-          <th class="px-4 py-3 font-semibold">Mail</th>
-          <th class="px-4 py-3 font-semibold">Plan</th>
-          <th class="px-4 py-3 font-semibold">Estado</th>
-          <th class="px-4 py-3 text-right font-semibold">Acciones</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Nombre</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Mail</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Plan</th>
+          <th scope="col" class="px-4 py-3 font-semibold">Estado</th>
+          <th scope="col" class="px-4 py-3 text-right font-semibold">Acciones</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-[#C0C1FF] dark:divide-slate-700">

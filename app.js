@@ -31,6 +31,17 @@ const themeToggleButton = document.querySelector("#theme-toggle");
 const iconSun = document.querySelector("#icon-sun");
 const iconMoon = document.querySelector("#icon-moon");
 const themeLabel = document.querySelector("#theme-label");
+const agentPromptStore = {};
+let reopenTargetRow = null;
+
+function escapeHtml(text) {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
 
 function renderSidebarMenu() {
   navMenuNode.innerHTML = sectionOrder
@@ -129,6 +140,26 @@ function closeAllDropdowns() {
 }
 
 function getModalContentFromTrigger(trigger) {
+  if (trigger.dataset.promptEditor === "true") {
+    const promptKey = trigger.dataset.promptKey || "default";
+    const initialPrompt = trigger.dataset.promptInitial || "";
+    const currentPrompt = agentPromptStore[promptKey] ?? initialPrompt;
+    const escapedPrompt = escapeHtml(currentPrompt);
+
+    return `
+      <div class="space-y-4">
+        <p class="font-semibold">Prompt de sistema:</p>
+        <p data-prompt-text data-prompt-key="${promptKey}" class="rounded-lg border border-[#C0C1FF] bg-[#D8E2FF]/40 p-3 dark:border-slate-700 dark:bg-slate-800/60">${escapedPrompt}</p>
+        <label for="prompt-editor-${promptKey}" class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Editar prompt</label>
+        <textarea id="prompt-editor-${promptKey}" data-prompt-input data-prompt-key="${promptKey}" rows="6" class="w-full rounded-xl border border-[#C0C1FF] bg-white p-3 text-sm text-slate-900 focus:border-[#3B82F6] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">${escapedPrompt}</textarea>
+        <div class="flex items-center gap-3">
+          <button type="button" data-prompt-confirm data-prompt-key="${promptKey}" class="rounded-lg bg-[#3B82F6] px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-600">Confirmar</button>
+          <button type="button" data-prompt-clear data-prompt-key="${promptKey}" class="rounded-lg border border-[#C0C1FF] px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-[#D8E2FF] dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800">Limpiar</button>
+        </div>
+      </div>
+    `;
+  }
+
   const templateId = trigger.dataset.modalTemplate;
   if (templateId) {
     const templateNode = document.getElementById(templateId);
@@ -161,8 +192,84 @@ function openModal(title, content) {
 }
 
 function closeModal() {
+  reopenTargetRow = null;
   modalOverlay.classList.remove("flex");
   modalOverlay.classList.add("hidden");
+}
+
+function getPriorityBadgeMarkup(priority) {
+  const priorityMap = {
+    "Crítico": "bg-rose-100 text-rose-700",
+    Alto: "bg-amber-100 text-amber-700",
+    Medio: "bg-yellow-100 text-yellow-700",
+    Bajo: "bg-sky-100 text-sky-700"
+  };
+
+  const colorClasses = priorityMap[priority] || priorityMap.Medio;
+  return `<span class="rounded-full px-2 py-1 text-xs font-bold ${colorClasses}">${priority}</span>`;
+}
+
+function markErrorAsResolved(row) {
+  row.dataset.resolved = "true";
+
+  const typeCell = row.querySelector("td:nth-child(3)");
+  if (typeCell) {
+    typeCell.innerHTML =
+      '<span class="rounded-full bg-green-200 px-2 py-1 text-xs font-semibold text-green-800">Resuelto</span>';
+  }
+
+  const actionButton = row.querySelector("[data-mark-resolved], [data-reopen-error]");
+  if (actionButton) {
+    actionButton.textContent = "Reabrir error";
+    actionButton.removeAttribute("data-mark-resolved");
+    actionButton.setAttribute("data-reopen-error", "true");
+    actionButton.classList.remove("text-emerald-700", "hover:bg-emerald-50", "dark:hover:bg-emerald-950/30");
+    actionButton.classList.add("text-amber-700", "hover:bg-amber-50", "dark:hover:bg-amber-950/30");
+  }
+}
+
+function openReopenErrorModal(row) {
+  reopenTargetRow = row;
+  openModal(
+    "Reabrir error",
+    `
+      <div class="space-y-4">
+        <p class="text-sm">Selecciona la prioridad que tendrá el error al reabrirse:</p>
+        <label for="reopen-priority-select" class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Prioridad</label>
+        <select id="reopen-priority-select" class="w-full rounded-xl border border-[#C0C1FF] bg-white p-3 text-sm text-slate-900 focus:border-[#3B82F6] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+          <option value="Crítico">Crítico</option>
+          <option value="Alto">Alto</option>
+          <option value="Medio" selected>Medio</option>
+          <option value="Bajo">Bajo</option>
+        </select>
+        <button type="button" data-reopen-confirm class="rounded-lg bg-[#3B82F6] px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-600">Confirmar reapertura</button>
+      </div>
+    `
+  );
+}
+
+function reopenErrorWithPriority(priority) {
+  if (!reopenTargetRow) {
+    return;
+  }
+
+  const typeCell = reopenTargetRow.querySelector("td:nth-child(3)");
+  if (typeCell) {
+    typeCell.innerHTML = getPriorityBadgeMarkup(priority);
+  }
+
+  reopenTargetRow.dataset.resolved = "false";
+
+  const actionButton = reopenTargetRow.querySelector("[data-mark-resolved], [data-reopen-error]");
+  if (actionButton) {
+    actionButton.textContent = "Marcar como resuelto";
+    actionButton.removeAttribute("data-reopen-error");
+    actionButton.setAttribute("data-mark-resolved", "true");
+    actionButton.classList.remove("text-amber-700", "hover:bg-amber-50", "dark:hover:bg-amber-950/30");
+    actionButton.classList.add("text-emerald-700", "hover:bg-emerald-50", "dark:hover:bg-emerald-950/30");
+  }
+
+  closeModal();
 }
 
 document.querySelector("#modal-close").addEventListener("click", closeModal);
@@ -228,12 +335,45 @@ document.addEventListener("click", (event) => {
         return;
       }
 
-      row.classList.add("opacity-60");
-      row.dataset.resolved = "true";
-      row.querySelector("td:last-child")?.insertAdjacentHTML(
-        "beforeend",
-        '<span class="ml-2 rounded-full bg-green-200 px-2 py-1 text-xs font-semibold text-green-800">Resuelto</span>'
-      );
+      markErrorAsResolved(row);
+    }
+  }
+
+  const reopenTrigger = event.target.closest("[data-reopen-error]");
+  if (reopenTrigger) {
+    const row = reopenTrigger.closest("tr");
+    if (row) {
+      openReopenErrorModal(row);
+    }
+  }
+
+  const reopenConfirmTrigger = event.target.closest("[data-reopen-confirm]");
+  if (reopenConfirmTrigger) {
+    const prioritySelect = document.getElementById("reopen-priority-select");
+    const selectedPriority = prioritySelect?.value || "Medio";
+    reopenErrorWithPriority(selectedPriority);
+  }
+
+  const promptClearTrigger = event.target.closest("[data-prompt-clear]");
+  if (promptClearTrigger) {
+    const promptKey = promptClearTrigger.dataset.promptKey;
+    const inputNode = modalContent.querySelector(`[data-prompt-input][data-prompt-key="${promptKey}"]`);
+    if (inputNode) {
+      inputNode.value = "";
+      inputNode.focus();
+    }
+  }
+
+  const promptConfirmTrigger = event.target.closest("[data-prompt-confirm]");
+  if (promptConfirmTrigger) {
+    const promptKey = promptConfirmTrigger.dataset.promptKey;
+    const inputNode = modalContent.querySelector(`[data-prompt-input][data-prompt-key="${promptKey}"]`);
+    const promptTextNode = modalContent.querySelector(`[data-prompt-text][data-prompt-key="${promptKey}"]`);
+
+    if (inputNode && promptTextNode) {
+      const updatedPrompt = inputNode.value;
+      agentPromptStore[promptKey] = updatedPrompt;
+      promptTextNode.textContent = updatedPrompt;
     }
   }
 });
