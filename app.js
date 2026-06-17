@@ -32,7 +32,7 @@ const iconSun = document.querySelector("#icon-sun");
 const iconMoon = document.querySelector("#icon-moon");
 const themeLabel = document.querySelector("#theme-label");
 const agentPromptStore = {};
-let reopenTargetRow = null;
+let errorStatusTargetRow = null;
 
 function escapeHtml(text) {
   return text
@@ -192,81 +192,83 @@ function openModal(title, content) {
 }
 
 function closeModal() {
-  reopenTargetRow = null;
+  errorStatusTargetRow = null;
   modalOverlay.classList.remove("flex");
   modalOverlay.classList.add("hidden");
 }
 
-function getPriorityBadgeMarkup(priority) {
-  const priorityMap = {
+function getStatusBadgeMarkup(status) {
+  const statusMap = {
     "Crítico": "bg-rose-100 text-rose-700",
     Alto: "bg-amber-100 text-amber-700",
     Medio: "bg-yellow-100 text-yellow-700",
-    Bajo: "bg-sky-100 text-sky-700"
+    Bajo: "bg-sky-100 text-sky-700",
+    Resuelto: "bg-green-200 text-green-800"
   };
 
-  const colorClasses = priorityMap[priority] || priorityMap.Medio;
-  return `<span class="rounded-full px-2 py-1 text-xs font-bold ${colorClasses}">${priority}</span>`;
+  const colorClasses = statusMap[status] || statusMap.Medio;
+  return `<span class="rounded-full px-2 py-1 text-xs font-bold ${colorClasses}">${status}</span>`;
 }
 
-function markErrorAsResolved(row) {
-  row.dataset.resolved = "true";
-
+function getCurrentRowStatus(row) {
   const typeCell = row.querySelector("td:nth-child(3)");
-  if (typeCell) {
-    typeCell.innerHTML =
-      '<span class="rounded-full bg-green-200 px-2 py-1 text-xs font-semibold text-green-800">Resuelto</span>';
+  const statusText = typeCell?.textContent?.trim();
+  const validStatuses = new Set(["Bajo", "Medio", "Alto", "Crítico", "Resuelto"]);
+
+  if (statusText && validStatuses.has(statusText)) {
+    return statusText;
   }
 
-  const actionButton = row.querySelector("[data-mark-resolved], [data-reopen-error]");
-  if (actionButton) {
-    actionButton.textContent = "Reabrir error";
-    actionButton.removeAttribute("data-mark-resolved");
-    actionButton.setAttribute("data-reopen-error", "true");
-    actionButton.classList.remove("text-emerald-700", "hover:bg-emerald-50", "dark:hover:bg-emerald-950/30");
-    actionButton.classList.add("text-amber-700", "hover:bg-amber-50", "dark:hover:bg-amber-950/30");
-  }
+  return "Medio";
 }
 
-function openReopenErrorModal(row) {
-  reopenTargetRow = row;
+function openErrorStatusModal(row) {
+  errorStatusTargetRow = row;
+  const currentStatus = getCurrentRowStatus(row);
+
+  const selectOption = (status) =>
+    `<option value="${status}"${currentStatus === status ? " selected" : ""}>${status}</option>`;
+
   openModal(
-    "Reabrir error",
+    "Seleccionar Estado",
     `
       <div class="space-y-4">
-        <p class="text-sm">Selecciona la prioridad que tendrá el error al reabrirse:</p>
-        <label for="reopen-priority-select" class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Prioridad</label>
-        <select id="reopen-priority-select" class="w-full rounded-xl border border-[#C0C1FF] bg-white p-3 text-sm text-slate-900 focus:border-[#3B82F6] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
-          <option value="Crítico">Crítico</option>
-          <option value="Alto">Alto</option>
-          <option value="Medio" selected>Medio</option>
-          <option value="Bajo">Bajo</option>
+        <p class="text-sm">Selecciona el nuevo estado para este error:</p>
+        <label for="error-status-select" class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Estado</label>
+        <select id="error-status-select" class="w-full rounded-xl border border-[#C0C1FF] bg-white p-3 text-sm text-slate-900 focus:border-[#3B82F6] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+          ${selectOption("Bajo")}
+          ${selectOption("Medio")}
+          ${selectOption("Alto")}
+          ${selectOption("Crítico")}
+          ${selectOption("Resuelto")}
         </select>
-        <button type="button" data-reopen-confirm class="rounded-lg bg-[#3B82F6] px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-600">Confirmar reapertura</button>
+        <button type="button" data-status-confirm class="rounded-lg bg-[#3B82F6] px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-600">Confirmar estado</button>
       </div>
     `
   );
 }
 
-function reopenErrorWithPriority(priority) {
-  if (!reopenTargetRow) {
+function applyErrorStatus(status) {
+  if (!errorStatusTargetRow) {
     return;
   }
 
-  const typeCell = reopenTargetRow.querySelector("td:nth-child(3)");
+  const typeCell = errorStatusTargetRow.querySelector("td:nth-child(3)");
   if (typeCell) {
-    typeCell.innerHTML = getPriorityBadgeMarkup(priority);
+    typeCell.innerHTML = getStatusBadgeMarkup(status);
   }
 
-  reopenTargetRow.dataset.resolved = "false";
+  errorStatusTargetRow.dataset.resolved = status === "Resuelto" ? "true" : "false";
 
-  const actionButton = reopenTargetRow.querySelector("[data-mark-resolved], [data-reopen-error]");
+  const actionButton = errorStatusTargetRow.querySelector("[data-select-status], [data-mark-resolved], [data-reopen-error]");
   if (actionButton) {
-    actionButton.textContent = "Marcar como resuelto";
+    actionButton.textContent = "Seleccionar Estado";
+    actionButton.removeAttribute("data-mark-resolved");
     actionButton.removeAttribute("data-reopen-error");
-    actionButton.setAttribute("data-mark-resolved", "true");
+    actionButton.setAttribute("data-select-status", "true");
+    actionButton.classList.remove("text-emerald-700", "hover:bg-emerald-50", "dark:hover:bg-emerald-950/30");
     actionButton.classList.remove("text-amber-700", "hover:bg-amber-50", "dark:hover:bg-amber-950/30");
-    actionButton.classList.add("text-emerald-700", "hover:bg-emerald-50", "dark:hover:bg-emerald-950/30");
+    actionButton.classList.add("text-[#3B82F6]", "hover:bg-[#D8E2FF]", "dark:hover:bg-slate-700");
   }
 
   closeModal();
@@ -327,31 +329,19 @@ document.addEventListener("click", (event) => {
     openModal(title, content);
   }
 
-  const resolveTrigger = event.target.closest("[data-mark-resolved]");
-  if (resolveTrigger) {
-    const row = resolveTrigger.closest("tr");
+  const statusTrigger = event.target.closest("[data-select-status], [data-mark-resolved], [data-reopen-error]");
+  if (statusTrigger) {
+    const row = statusTrigger.closest("tr");
     if (row) {
-      if (row.dataset.resolved === "true") {
-        return;
-      }
-
-      markErrorAsResolved(row);
+      openErrorStatusModal(row);
     }
   }
 
-  const reopenTrigger = event.target.closest("[data-reopen-error]");
-  if (reopenTrigger) {
-    const row = reopenTrigger.closest("tr");
-    if (row) {
-      openReopenErrorModal(row);
-    }
-  }
-
-  const reopenConfirmTrigger = event.target.closest("[data-reopen-confirm]");
-  if (reopenConfirmTrigger) {
-    const prioritySelect = document.getElementById("reopen-priority-select");
-    const selectedPriority = prioritySelect?.value || "Medio";
-    reopenErrorWithPriority(selectedPriority);
+  const statusConfirmTrigger = event.target.closest("[data-status-confirm]");
+  if (statusConfirmTrigger) {
+    const statusSelect = document.getElementById("error-status-select");
+    const selectedStatus = statusSelect?.value || "Medio";
+    applyErrorStatus(selectedStatus);
   }
 
   const promptClearTrigger = event.target.closest("[data-prompt-clear]");
